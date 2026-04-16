@@ -72,15 +72,15 @@ export async function submitRegistrationForm(formData: any) {
           
           <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; padding: 20px; margin: 24px 0; border-radius: 8px;">
             <p style="margin: 0 0 10px 0; color: #475569; font-size: 14px;">Total yang harus dibayar:</p>
-            <p style="margin: 0 0 20px 0; color: #059669; font-size: 28px; font-weight: 800;">Rp ${formData.totalPayment.toLocaleString('id-ID')}</p>
+            <p style="margin: 0 0 20px 0; color: #121312ff; font-size: 32px; font-weight: 800;">Rp ${formData.totalPayment.toLocaleString('id-ID')}</p>
             
             <p style="margin: 0 0 5px 0; color: #475569; font-size: 14px;">Transfer ke Rekening ${formData.paymentBank}:</p>
-            <p style="margin: 0 0 5px 0; color: #0f172a; font-size: 16px; font-weight: 600;">${formData.paymentBank === 'BNI' ? '2028 500 224' : '555 555 5188'}</p>
+            <p style="margin: 0 0 5px 0; color: #0f172a; font-size: 24px; font-weight: 600;">${formData.paymentBank === 'BNI' ? '2028 500 224' : '555 555 5188'}</p>
             <p style="margin: 0; color: #64748b; font-size: 14px;">a.n Yayasan Cahaya Pembangunan Global Indonesia</p>
           </div>
 
           <div style="text-align: center; margin: 32px 0;">
-            <a href="https://jacos.id/registration/payment/${paymentSlug}" style="background-color: #0c1839; color: white; padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-block; font-size: 16px; box-shadow: 0 4px 6px -1px rgba(12, 24, 57, 0.2);">Upload Proof of Payment</a>
+            <a href="https://jacosadmission.vercel.app/registration/payment/${paymentSlug}" style="background-color: #0c1839; color: white; padding: 14px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; display: inline-block; font-size: 16px; box-shadow: 0 4px 6px -1px rgba(12, 24, 57, 0.2);">Upload Proof of Payment</a>
             <p style="margin-top: 12px; color: #ef4444; font-size: 13px; font-weight: 500;">Batas waktu upload: 24 Jam</p>
           </div>
 
