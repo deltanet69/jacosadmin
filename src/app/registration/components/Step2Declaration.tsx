@@ -129,75 +129,83 @@ export default function Step2Declaration({
   ]
 
   return (
-    <div className="space-y-8 animate-in fade-in duration-500 pb-12">
-      <div>
-        <h2 className="text-[19px] font-bold text-gray-900 mb-5">Declaration Agreement</h2>
+    <div className="space-y-8 animate-in fade-in duration-500">
+      <div className="bg-white rounded-[2rem] p-6 sm:p-10 shadow-sm border border-gray-100">
+        <div className="mb-8">
+          <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-1">Declaration Agreement</h2>
+          <p className="text-sm text-gray-500 italic">Harap baca dan setujui pernyataan di bawah ini.</p>
+        </div>
 
-        <div className="bg-white p-6 rounded-2xl border border-gray-200">
-          <div className="mb-6">
-            <p className="font-bold text-gray-900 text-base">We hereby declare that:</p>
-            <p className="text-gray-500 italic text-sm">Dengan ini kami menyatakan bahwa:</p>
-          </div>
+        <div className="mb-8">
+          <p className="font-bold text-gray-900 text-base">We hereby declare that:</p>
+          <p className="text-gray-500 italic text-sm">Dengan ini kami menyatakan bahwa:</p>
+        </div>
 
-          <div className="space-y-6">
-            {items.map((item, index) => (
-              <div key={index} className="flex items-start">
-                <div className="flex-1">
-                  <h4 className="font-bold text-gray-800 text-sm">{item.title}</h4>
-                  <p className="text-gray-500 italic text-xs mb-1">{item.subtitle}</p>
+        <div className="space-y-6">
+          {items.map((item, index) => (
+            <div key={index} className="flex items-start">
+              <div className="flex-1">
+                <h4 className="font-bold text-gray-800 text-sm">{item.title}</h4>
+                <p className="text-gray-500 italic text-xs mb-1">{item.subtitle}</p>
 
-                  {item.descEn && (
-                    <p className="text-sm font-medium text-gray-800 mt-1 whitespace-pre-line">{item.descEn}</p>
-                  )}
-                  {item.descId && (
-                    <p className="text-sm text-gray-500 italic whitespace-pre-line">{item.descId}</p>
-                  )}
-
-                  {item.children && item.children}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-8 pt-6 border-t border-gray-200">
-            <div 
-              className="flex items-center cursor-pointer group w-fit" 
-              onClick={toggleAgreement}
-            >
-              <div className="flex-shrink-0 mr-3">
-                {agreement ? (
-                  <CheckSquare className="w-6 h-6 text-[#0c1839]" />
-                ) : (
-                  <Square className="w-6 h-6 text-gray-400 group-hover:text-gray-500" />
+                {item.descEn && (
+                  <p className="text-sm font-medium text-gray-800 mt-1 whitespace-pre-line">{item.descEn}</p>
                 )}
+                {item.descId && (
+                  <p className="text-sm text-gray-500 italic whitespace-pre-line">{item.descId}</p>
+                )}
+
+                {item.children && item.children}
               </div>
-              <div>
-                <p className="font-bold text-gray-900 text-base group-hover:text-[#0c1839] transition-colors">
-                  I agree to the declaration agreement
-                </p>
-                <p className="text-gray-500 italic text-sm">
-                  Saya menyetujui pernyataan persetujuan ini
-                </p>
-              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-10 pt-8 border-t border-gray-100">
+          <div
+            className="flex items-center cursor-pointer group bg-gray-50/50 p-6 rounded-2xl border border-transparent hover:border-[#0c1839]/20 hover:bg-white transition-all shadow-sm"
+            onClick={toggleAgreement}
+          >
+            <div className="flex-shrink-0 mr-4">
+              {agreement ? (
+                <div className="bg-[#0c1839] rounded-lg p-1 animate-in zoom-in duration-200">
+                  <CheckSquare className="w-6 h-6 text-white" />
+                </div>
+              ) : (
+                <div className="bg-white border-2 border-gray-200 rounded-lg p-1 group-hover:border-gray-300 transition-colors">
+                  <Square className="w-6 h-6 text-transparent" />
+                </div>
+              )}
+            </div>
+            <div>
+              <p className="font-bold text-gray-900 text-base sm:text-lg group-hover:text-[#0c1839] transition-colors">
+                I agree to the declaration agreement
+              </p>
+              <p className="text-gray-500 italic text-sm">
+                Saya menyetujui pernyataan persetujuan ini
+              </p>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="flex space-x-4 pt-4">
-        <button onClick={handlePrev} className="px-8 py-3 rounded-full font-bold text-gray-600 bg-gray-200 hover:bg-gray-300 transition-colors text-sm">
-          Back
+      {/* Actions */}
+      <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-4 pt-4 pb-10">
+        <button onClick={handleCancel} className="text-gray-400 font-bold hover:text-red-500 transition-colors text-sm px-4 py-2">
+          Cancel Registration
         </button>
-        <button
-          onClick={handleNext}
-          disabled={!agreement}
-          className="bg-[#0c1839] text-white px-10 py-3 rounded-full font-bold hover:bg-[#15275e] transition-colors disabled:opacity-50 text-sm"
-        >
-          Next
-        </button>
-        <button onClick={handleCancel} className="text-red-500 font-bold hover:text-red-600 text-sm focus:outline-none ml-4">
-          Cancel
-        </button>
+        <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+          <button onClick={handlePrev} className="px-8 py-4 rounded-full font-bold text-gray-500 bg-gray-100 hover:bg-gray-200 transition-colors text-sm w-full sm:w-auto">
+            Back
+          </button>
+          <button
+            onClick={handleNext}
+            disabled={!agreement}
+            className="bg-[#0c1839] text-white w-full sm:w-auto px-12 py-4 rounded-full font-bold hover:bg-blue-900 transition-all shadow-lg hover:shadow-blue-900/20 disabled:opacity-50 text-sm transform hover:-translate-y-0.5"
+          >
+            Proceed to Payment
+          </button>
+        </div>
       </div>
     </div>
   )

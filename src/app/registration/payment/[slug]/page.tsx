@@ -150,53 +150,52 @@ export default function PaymentUploadPage() {
     <div className="min-h-screen  flex flex-col items-center justify-center py-12 px-4 sm:px-6">
       <div className="max-w-3xl w-full">
         {/* Header */}
-        <div className="text-center mb-10">
-          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight mb-3">Payment Confirmation</h1>
-          <p className="text-slate-600">Please upload your payment receipt to complete the registration.</p>
+        <div className="text-center mb-6 sm:mb-10">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">Payment Confirmation</h1>
+          <p className="text-slate-600 text-sm sm:text-base">Please upload your payment receipt to complete the registration.</p>
         </div>
 
-        <div className="bg-white rounded-[2rem] shadow-xl border border-slate-100 overflow-hidden flex flex-col md:flex-row">
-          {/* Left Side: Information */}
-          <div className="md:w-5/12 bg-gradient-to-br from-[#0c1839] to-blue-900 p-8 text-white flex flex-col justify-between">
-            <div>
-              <div className="inline-flex flex-col bg-white/10 text-blue-100 rounded-2xl p-4 mb-6 relative overflow-hidden group">
-                <div className="absolute top-0 right-0 w-20 h-20 bg-white/5 rounded-full blur-xl group-hover:bg-white/10 transition-colors"></div>
-                <div className="flex items-center text-xs font-semibold tracking-wider uppercase mb-1">
-                  <Clock className="w-3 h-3 mr-2" /> 24-Hour Limited Link
-                </div>
-                {timeLeft ? (
-                  <div className="text-3xl font-mono text-emerald-400 font-bold tracking-widest drop-shadow-sm">
-                    {timeLeft}
-                  </div>
-                ) : (
-                  <div className="text-xl font-mono text-white/50 animate-pulse">Calculating...</div>
-                )}
+        <div className="bg-white rounded-2xl sm:rounded-[2rem] shadow-xl border border-slate-100 overflow-hidden flex flex-col md:flex-row">
+          {/* Top / Left: Info Panel */}
+          <div className="md:w-5/12 bg-gradient-to-br from-[#0c1839] to-blue-900 p-6 sm:p-8 text-white flex flex-col justify-between gap-6">
+            {/* Timer */}
+            <div className="inline-flex flex-col bg-white/10 text-blue-100 rounded-2xl p-4 relative overflow-hidden">
+              <div className="flex items-center text-xs font-semibold tracking-wider uppercase mb-1">
+                <Clock className="w-3 h-3 mr-2" /> 24-Hour Limited Link
               </div>
+              {timeLeft ? (
+                <div className="text-2xl sm:text-3xl font-mono text-emerald-400 font-bold tracking-widest">
+                  {timeLeft}
+                </div>
+              ) : (
+                <div className="text-xl font-mono text-white/50 animate-pulse">Calculating...</div>
+              )}
+            </div>
 
-              <h2 className="text-xl font-bold mb-6 opacity-90">Registration Details</h2>
-
-              <div className="space-y-4">
+            {/* Registration Details — horizontal on mobile */}
+            <div>
+              <h2 className="text-base sm:text-xl font-bold mb-4 opacity-90">Registration Details</h2>
+              <div className="grid grid-cols-2 md:grid-cols-1 gap-4">
                 <div>
-                  <p className="text-blue-200/70 text-xs uppercase tracking-wider font-semibold">Registrant Name</p>
-                  <p className="font-medium text-lg">{data.parent_name}</p>
+                  <p className="text-blue-200/70 text-xs uppercase tracking-wider font-semibold">Registrant</p>
+                  <p className="font-medium text-sm sm:text-base">{data.parent_name}</p>
                 </div>
                 <div>
-                  <p className="text-blue-200/70 text-xs uppercase tracking-wider font-semibold">Student Name</p>
-                  <p className="font-medium text-lg">{data.student_name}</p>
+                  <p className="text-blue-200/70 text-xs uppercase tracking-wider font-semibold">Student</p>
+                  <p className="font-medium text-sm sm:text-base">{data.student_name}</p>
                 </div>
-                <div>
+                <div className="col-span-2 md:col-span-1">
                   <p className="text-blue-200/70 text-xs uppercase tracking-wider font-semibold">Reg ID</p>
-                  <p className="font-mono text-sm opacity-80">{data.id}</p>
+                  <p className="font-mono text-xs opacity-70 break-all">{data.id}</p>
                 </div>
               </div>
             </div>
 
-            <div className="mt-8 pt-8 border-t border-white/10">
+            {/* Total */}
+            <div className="pt-4 border-t border-white/10">
               <p className="text-blue-200/70 text-xs uppercase tracking-wider font-semibold mb-1">Total Amount Expected</p>
-              <p className="font-bold text-3xl text-emerald-400">Rp {Number(data.total_payment).toLocaleString('id-ID')}</p>
-              <p className="text-xs text-blue-200 mt-2">
-                Paid to: <span className="font-bold">{data.payment_bank}</span>
-              </p>
+              <p className="font-bold text-2xl sm:text-3xl text-emerald-400">Rp {Number(data.total_payment).toLocaleString('id-ID')}</p>
+              <p className="text-xs text-blue-200 mt-1">Paid to: <span className="font-bold">{data.payment_bank}</span></p>
             </div>
           </div>
 

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import React, { useState } from "react"
 import { CheckCircle2 } from "lucide-react"
 import { createClient } from "../../lib/supabase/client"
 import Step1Registration from "./components/Step1Registration"
@@ -32,8 +32,7 @@ export default function AdmissionPage() {
   const handleNext = () => setStep(s => s + 1)
   const handlePrev = () => setStep(s => s - 1)
   const handleCancel = () => {
-    // Optional functionality for cancel
-    console.log("Cancelled")
+    window.location.href = "https://jacos.id"
   }
 
   const toggleAgreement = () => setAgreement(!agreement)
@@ -77,32 +76,50 @@ export default function AdmissionPage() {
   }
 
   return (
-    <div className="w-full max-w-7xl relative">
+    <div className="w-full relative">
       {/* Banner */}
-      <div className="bg-[#0c1839] rounded-[24px] md:rounded-[32px] p-8 md:p-12 mb-10 shadow-xl relative overflow-hidden flex flex-col justify-between">
+      <div className="bg-[#0c1839] rounded-[2rem] px-6 sm:px-10 py-8 sm:py-12 mb-8 sm:mb-12 shadow-xl relative overflow-hidden flex flex-col justify-between">
         <div className="z-10 text-white w-full md:w-2/3">
-          <h1 className="text-3xl md:text-[32px] font-semibold mb-2">Online Admission</h1>
-          <p className="text-md text-gray-200 mb-12">Jakarta Cosmopolite Islamic School</p>
+          <h1 className="text-2xl sm:text-4xl font-bold mb-1.5">Online Admission</h1>
+          <p className="text-sm sm:text-base text-gray-300 mb-8 sm:mb-16">Jakarta Cosmopolite Islamic School</p>
 
-          <div className="flex flex-wrap items-center gap-y-4 text-[13px] font-medium text-gray-400">
-            <div className={`flex items-center ${step >= 1 ? 'text-white' : ''}`}>
-              <span className={`w-6 h-6 rounded-full flex items-center justify-center mr-2 text-xs font-bold ${step >= 1 ? 'bg-white text-[#0B1A3A]' : 'bg-gray-700 text-gray-400'}`}>1</span>
-              Registration Information
+          {/* Mobile step indicator */}
+          <div className="flex sm:hidden items-center mb-4">
+            {[1, 2, 3].map((s, i) => (
+              <React.Fragment key={s}>
+                <div className="flex flex-col items-center">
+                  <span className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold shadow-sm ${
+                    step >= s ? 'bg-white text-[#0B1A3A]' : 'bg-gray-700/50 text-gray-400 border border-gray-600'
+                  }`}>{s}</span>
+                </div>
+                {i < 2 && <div className={`flex-1 h-[2px] mx-2 ${step > s ? 'bg-white' : 'bg-gray-700/50'}`} />}
+              </React.Fragment>
+            ))}
+          </div>
+          <p className="text-xs font-bold sm:hidden text-white/80 tracking-wide uppercase">
+            Step {step}: {['Registration Info', 'Declaration Agreement', 'Payment'][step - 1]}
+          </p>
+
+          {/* Desktop step indicator */}
+          <div className="hidden sm:flex flex-wrap items-center gap-y-4 text-[14px] font-semibold text-gray-400">
+            <div className={`flex items-center transition-colors ${step >= 1 ? 'text-white' : ''}`}>
+              <span className={`w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm font-bold shadow-md ${step >= 1 ? 'bg-white text-[#0B1A3A]' : 'bg-gray-700 text-gray-400'}`}>1</span>
+              Registration Info
             </div>
-            <div className="w-8 md:w-16 h-[1px] bg-gray-600 mx-3 md:mx-4 hidden sm:block"></div>
-            <div className={`flex items-center ${step >= 2 ? 'text-white' : ''}`}>
-              <span className={`w-6 h-6 rounded-full flex items-center justify-center mr-2 text-xs font-bold ${step >= 2 ? 'bg-white text-[#0B1A3A]' : 'bg-gray-700 text-gray-400'}`}>2</span>
+            <div className="w-12 md:w-20 h-[2px] bg-gray-700 mx-4" />
+            <div className={`flex items-center transition-colors ${step >= 2 ? 'text-white' : ''}`}>
+              <span className={`w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm font-bold shadow-md ${step >= 2 ? 'bg-white text-[#0B1A3A]' : 'bg-gray-700 text-gray-400'}`}>2</span>
               Declaration Agreement
             </div>
-            <div className="w-8 md:w-16 h-[1px] bg-gray-600 mx-3 md:mx-4 hidden sm:block"></div>
-            <div className={`flex items-center ${step >= 3 ? 'text-white' : ''}`}>
-              <span className={`w-6 h-6 rounded-full flex items-center justify-center mr-2 text-xs font-bold ${step >= 3 ? 'bg-white text-[#0B1A3A]' : 'bg-gray-700 text-gray-400'}`}>3</span>
+            <div className="w-12 md:w-20 h-[2px] bg-gray-700 mx-4" />
+            <div className={`flex items-center transition-colors ${step >= 3 ? 'text-white' : ''}`}>
+              <span className={`w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm font-bold shadow-md ${step >= 3 ? 'bg-white text-[#0B1A3A]' : 'bg-gray-700 text-gray-400'}`}>3</span>
               Payment
             </div>
           </div>
         </div>
 
-        {/* Illustration placeholder */}
+        {/* Illustration */}
         <div className="absolute right-8 bottom-0 top-0 w-1/3 text-white hidden md:flex flex-col items-center justify-center pointer-events-none">
           <img src="/student-illustration.png" alt="" className="h-[200px] object-contain" onError={(e) => { e.currentTarget.style.display = 'none' }} />
         </div>
@@ -136,6 +153,7 @@ export default function AdmissionPage() {
           loading={loading}
           handlePrev={handlePrev}
           submitApplication={submitApplication}
+          handleCancel={handleCancel}
         />
       )}
     </div>
